@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Arguments
+# $1 → input PDF
+# $2 → JPG prefix (no extension, e.g. "img")
+# $3 → output PDF
+
+INPUT_PDF="$1"
+JPG_PREFIX="$2"
+OUTPUT_PDF="$3"
+
+# Convert PDF → JPEG(s)
+pdftoppm -jpeg -jpegopt quality=95 "$INPUT_PDF" "$JPG_PREFIX"
+
+# Convert JPEG(s) → PDF
+magick "${JPG_PREFIX}"-*.jpg "$OUTPUT_PDF"
