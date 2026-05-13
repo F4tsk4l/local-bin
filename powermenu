@@ -34,15 +34,15 @@ case "$choice" in
     -F --ring-width 3 --time-str="%H:%M" -p default
   ;;
 *Suspend*)
-  ~/.local/bin/suspend
-  #i3lock --radius 100 -eki ~/Saver/shaded_landscape.png -F \
-  #  --ring-width 3 --time-str="%H:%M" -p default
-  ## Cleanly suspend after lock and rofi closes
-  #(
-  #  sleep 1
-  #  pkill -u "$USER" -f 'rofi -dmenu'
-  #  loginctl suspend
-  #) &
+  #~/.local/bin/suspend
+  i3lock --radius 100 -eki ~/Saver/shaded_landscape.png -F \
+    --ring-width 3 --time-str="%H:%M" -p default
+  # Cleanly suspend after lock and rofi closes
+  (
+    sleep 1
+    pkill -u "$USER" -f 'rofi -dmenu'
+    loginctl suspend
+  ) &
   ;;
 *Logout*)
   kill -15 -1
