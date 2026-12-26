@@ -29,13 +29,13 @@ confirm() {
 case "$choice" in
 *Lock*)
   i3lock --radius 100 \
-    -eki ~/Saver/lock2.jpg \
+    -eki ~/Saver/bluehour.jpg \
     --blur 5 \
     -F --ring-width 3 --time-str="%H:%M" -p default
   ;;
 *Suspend*)
   #~/.local/bin/suspend
-  i3lock --radius 100 -eki ~/Saver/lock2.jpg -F \
+  i3lock --radius 100 -eki ~/Saver/bluehour.jpg -F \
     --ring-width 3 --time-str="%H:%M" -p default
   # Cleanly suspend after lock and rofi closes
   (
